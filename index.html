@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NACER+ | Acompañamiento prenatal</title>
+<meta name="claude:search" content="Plataforma de acompañamiento prenatal con vista para gestantes y para obstetras. Permite registrar gestantes, calcular semanas y fecha probable de parto, marcar signos de alarma, anotar controles materno-fetales, organizar citas y registrar derivaciones. Diseño pastel y cálido; los datos se guardan en el dispositivo.">
+<style>
+:root{--bg:#fff5e8;--card:#fffbf4;--ink:#4d3a2f;--mut:#6b5546;--line:#f1dcc4;--acc:#b0533d;--accT:#fff;--soft:#fde6c8;--pink:#fbd9c6;--ok:#eef0d2;--okT:#4d5a22;--warn:#fde0d6;--warnT:#8c3220;--hero:linear-gradient(120deg,#fbd5c0,#fde6c4 58%,#f6e7b4)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211812;--card:#2f241c;--ink:#f7e9da;--mut:#d4bca4;--line:#4d3b2e;--acc:#ee9a78;--accT:#2c1409;--soft:#4f3826;--pink:#573a2c;--ok:#3a4022;--okT:#dbe6a8;--warn:#58291d;--warnT:#ffcdb8;--hero:linear-gradient(120deg,#3f2a1d,#3d3023 58%,#34361f)}}
+:root[data-theme="dark"]{--bg:#211812;--card:#2f241c;--ink:#f7e9da;--mut:#d4bca4;--line:#4d3b2e;--acc:#ee9a78;--accT:#2c1409;--soft:#4f3826;--pink:#573a2c;--ok:#3a4022;--okT:#dbe6a8;--warn:#58291d;--warnT:#ffcdb8;--hero:linear-gradient(120deg,#3f2a1d,#3d3023 58%,#34361f)}
+*{box-sizing:border-box}
+:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:auto;padding:14px}
+.hero{background:var(--hero);border:1px solid var(--line);border-radius:24px;padding:20px}
+.brand{font-size:26px;font-weight:800;letter-spacing:2px;color:var(--acc)}.tag{font-size:13px;color:var(--mut)}
+h1{font-size:clamp(20px,4vw,28px);margin:12px 0;max-width:600px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:10px 16px;min-height:44px}
+.seg button.on{background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:700}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0}.nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:30px;white-space:nowrap;min-height:44px}
+.nav button.active{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+.page{display:none;flex-direction:column;gap:12px}.page.active{display:flex}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.heading{font-size:21px;font-weight:750}.sub,.muted{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats{background:var(--soft);border-radius:14px;padding:12px}.stats strong{display:block;font-size:21px;color:var(--acc);overflow-wrap:anywhere}.stats span{font-size:13px;color:var(--mut)}
+.field{margin:10px 0}.field label,.lbl{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:10px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--acc)}
+.btn{background:var(--acc);color:var(--accT);border:0;padding:11px 16px;border-radius:12px;font-weight:700;min-height:44px}
+.btn.soft{background:var(--soft);color:var(--ink)}.btn.bad{background:var(--warn);color:var(--warnT)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:6px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.quick button{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;text-align:left;color:var(--ink);min-height:70px}.quick b{display:block;margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pick{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;color:inherit;border-radius:8px;padding:11px 6px}.pick.sel{background:var(--pink)}
+.badge{display:inline-block;font-size:12px;background:var(--ok);color:var(--okT);border-radius:20px;padding:3px 9px;margin:2px 2px 2px 0}.badge.warn{background:var(--warn);color:var(--warnT)}
+.notice{border-radius:14px;padding:14px;background:var(--pink);font-size:14px}.notice.ok{background:var(--ok);color:var(--okT)}.notice.bad{background:var(--warn);color:var(--warnT);border:1px solid var(--warnT)}
+.toast{font-size:13px;color:var(--okT);margin-top:8px;min-height:18px}.toast.bad{color:var(--warnT);font-weight:700}
+.item>div{min-width:0;overflow-wrap:anywhere}.footer{padding:16px 2px;color:var(--mut);font-size:12px}
+#tutorial{position:fixed;inset:0;background:#2e1a0e99;z-index:99;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+#tutorial[hidden]{display:none}.tbox{background:var(--card);border-radius:24px;max-width:440px;width:100%;padding:22px}
+.dots{display:flex;gap:6px;margin:14px 0}.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}.dot.on{background:var(--acc);width:21px;border-radius:10px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes sway{50%{transform:rotate(10deg)}}
+@keyframes fl{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-90px) scale(1.2)}}
+@keyframes beat{0%,100%{box-shadow:0 0 0 0 #c9473b55}50%{box-shadow:0 0 0 8px #c9473b00}}
+.page.active{animation:pop .4s ease both}
+.hero{position:relative;overflow:hidden}.hero>*{position:relative;z-index:1}.hero:after{content:"♡";position:absolute;right:16px;top:4px;font-size:84px;color:var(--card);opacity:.55;animation:bob 5s ease-in-out infinite;pointer-events:none}
+.brand:before{content:"✿ ";display:inline-block;animation:sway 4s ease-in-out infinite}
+.pets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 12px;font-size:13px;animation:bob 3.4s ease-in-out infinite}.pet:nth-child(2){animation-delay:.8s}.pet:nth-child(3){animation-delay:1.6s}
+.btn,.nav button,.quick button,.seg button{transition:transform .15s,filter .15s,background .2s}.btn:active,.quick button:active{transform:scale(.96)}
+@media(hover:hover){.btn:hover,.quick button:hover{transform:translateY(-2px);filter:brightness(1.05)}}
+.notice.bad{animation:beat 2.2s ease-in-out infinite}
+.heart{position:fixed;z-index:120;pointer-events:none;font-size:22px;opacity:0;animation:fl 1.1s ease-out forwards}
+#tE{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+.calm *,.calm *:before,.calm *:after{animation:none!important;transition:none!important}input[type=range]{padding:0;accent-color:var(--acc)}
+@media(min-width:700px){.statsgrid{grid-template-columns:repeat(4,1fr)}.quick{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tT" hidden><div class="tbox">
+<div style="font-size:40px" id="tE">🌷</div><div class="heading" id="tT"></div>
+<div class="dots" id="tDots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<p id="tX" style="min-height:90px"></p>
+<div class="row" style="justify-content:space-between"><button class="btn soft" id="tSkip">Saltar</button><button class="btn" id="tNext">Siguiente</button></div></div></div>
+<header class="hero"><div class="brand">✿ NACER+</div><div class="tag">Acompañamiento y seguimiento prenatal</div>
+<h1>Un espacio cálido para acompañar cada etapa del embarazo.</h1><div class="pets"><span class="pet">🐰 Un pasito a la vez</span><span class="pet">🐻 Aquí te acompañamos</span><span class="pet">🐣 Con cariño</span></div>
+<div class="seg" role="group" aria-label="Ver como"><button data-a="rol" data-i="gestante">🌷 Soy gestante</button><button data-a="rol" data-i="obstetra">🩺 Soy obstetra</button></div></header>
+<div id="mem" class="notice bad" hidden style="margin-top:12px">Este navegador no permite guardar datos. Lo que registres se perderá al cerrar la página.</div>
+<nav class="nav" id="nav" aria-label="Secciones"></nav>
+<div class="card" id="selbar" hidden style="margin-bottom:12px"><label class="lbl" for="selP">Gestante activa</label><select id="selP"></select></div>
+
+<section id="inicio" class="page"><div id="resumen" style="display:flex;flex-direction:column;gap:12px"></div>
+<div class="card" id="panel" hidden><b>Panel de gestantes</b><div class="field"><input id="busca" type="search" placeholder="Buscar por nombre" aria-label="Buscar gestante"></div><div id="lista"></div></div></section>
+
+<section id="registro" class="page"><div><div class="heading">Registro prenatal</div><div class="sub">Los datos se guardan en este dispositivo.</div></div>
+<div class="card"><div class="field"><label for="nombre">Nombre de la gestante</label><input id="nombre" autocomplete="off"></div>
+<div class="grid"><div class="field"><label for="edad">Edad (años)</label><input id="edad" type="number" inputmode="numeric" min="10" max="60"></div>
+<div class="field"><label for="fum">Fecha de última regla (FUM)</label><input id="fum" type="date"></div></div>
+<div class="field"><label for="semanas">Si no recuerdas la FUM: semanas de embarazo</label><input id="semanas" type="number" inputmode="numeric" min="1" max="42"></div>
+<div class="notice ok" id="calc" style="min-height:0"></div>
+<div class="field"><label for="ante">Antecedentes médicos u obstétricos</label><select id="ante"><option value="">Seleccionar</option><option>No refiere</option><option>Sí, presenta antecedentes</option><option>No sabe / requiere evaluación</option></select></div>
+<div class="field"><label for="control">Controles prenatales</label><select id="control"><option value="">Seleccionar</option><option>Iniciados</option><option>Pendientes</option><option>No ha iniciado controles</option></select></div>
+<div class="field"><label for="obs">Observaciones (opcional)</label><textarea id="obs" rows="3"></textarea></div>
+<div class="row"><button class="btn" id="guardar">Registrar gestante</button><button class="btn soft" id="nuevo" data-a="new" hidden>Otra gestante</button><button class="btn bad" id="borrarP" data-a="del" data-t="pt" data-c="1" hidden>Eliminar registro</button></div><div id="msgReg" class="toast" aria-live="polite"></div></div></section>
+
+<section id="riesgos" class="page"><div><div class="heading">Evaluación de factores</div><div class="sub">Marca antecedentes o condiciones que deben valorarse con el profesional.</div></div>
+<div class="card" id="riskOptions"></div><div class="notice" id="riskResult"></div></section>
+
+<section id="alertas" class="page"><div><div class="heading">Alertas importantes</div><div class="sub">Marca los signos que presentes ahora.</div></div>
+<div class="notice bad" id="alBanner" role="alert" hidden></div>
+<div class="card"><div id="warningOptions"></div><button class="btn" id="guardarA" style="margin-top:12px">Registrar signos</button><div id="msgA" class="toast" aria-live="polite"></div></div>
+<div class="card"><b>Registros</b><div id="alHist" style="margin-top:6px"></div></div>
+<div class="notice">Ante cualquiera de estos signos acude a un establecimiento de salud sin esperar a la aplicación ni a tu próxima cita.<span id="emgA"></span></div></section>
+
+<section id="fetal" class="page"><div><div class="heading">Seguimiento materno-fetal</div><div class="sub">Datos obtenidos en controles profesionales.</div></div>
+<div class="card"><div class="field"><label for="fechaF">Fecha del control</label><input id="fechaF" type="date"></div>
+<div class="grid"><div class="field"><label for="sis">PA sistólica (mmHg)</label><input id="sis" type="number" inputmode="numeric"></div><div class="field"><label for="dia">PA diastólica (mmHg)</label><input id="dia" type="number" inputmode="numeric"></div>
+<div class="field"><label for="fcf">FCF (lpm)</label><input id="fcf" type="number" inputmode="numeric"></div><div class="field"><label for="pesoF">Peso fetal estimado (g)</label><input id="pesoF" type="number" inputmode="numeric"></div></div>
+<div class="field"><label for="mov">Movimientos fetales</label><select id="mov"><option value="">Seleccionar</option><option>Habituales</option><option>Disminuidos</option><option>Aún no se perciben (según etapa)</option></select></div>
+<div class="field"><label for="fuente">Fuente</label><select id="fuente"><option>Control profesional</option><option>Informe ecográfico</option><option>Reporte materno</option></select></div>
+<div class="field"><label for="notaF">Observaciones</label><textarea id="notaF" rows="2"></textarea></div>
+<button class="btn" id="guardarF">Guardar seguimiento</button><div id="msgF" class="toast" aria-live="polite"></div></div>
+<div class="card"><b>Historial</b><div id="histF" style="margin-top:6px"></div></div>
+<div class="notice">Las marcas de atención se basan en rangos habituales (FCF 110–160 lpm; PA ≥ 140/90). Solo orientan: la interpretación corresponde al profesional.</div></section>
+
+<section id="citas" class="page"><div><div class="heading">Calendario prenatal</div><div class="sub">Organiza controles, ecografías y exámenes.</div></div>
+<div class="card"><div class="field"><label for="tipoC">Tipo de actividad</label><select id="tipoC"><option>Control prenatal</option><option>Ecografía</option><option>Análisis de laboratorio</option><option>Consulta especializada</option><option>Otro</option></select></div>
+<div class="grid"><div class="field"><label for="fechaC">Fecha</label><input id="fechaC" type="date"></div><div class="field"><label for="horaC">Hora (opcional)</label><input id="horaC" type="time"></div></div>
+<div class="field"><label for="lugarC">Establecimiento (opcional)</label><input id="lugarC"></div>
+<button class="btn" id="guardarC">Agregar cita</button><div id="msgC" class="toast" aria-live="polite"></div></div>
+<div class="card"><b>Próximas</b><div id="listaC" style="margin-top:6px"></div></div>
+<div class="card"><b>Realizadas y pasadas</b><div id="pastC" style="margin-top:6px"></div></div></section>
+
+<section id="guia" class="page"><div><div class="heading">Orientación para cada etapa</div><div class="sub">Información general; tu equipo de salud la adapta a tu caso.</div></div>
+<div class="card"><div class="field"><label for="tri">Trimestre</label><select id="tri"><option value="1">Primer trimestre · 1–13 semanas</option><option value="2">Segundo trimestre · 14–27 semanas</option><option value="3">Tercer trimestre · desde 28 semanas</option></select></div><div id="textoGuia"></div></div>
+<div class="card"><b>Pequeños hábitos de cuidado</b><ul style="padding-left:20px"><li>Mantén tus controles prenatales.</li><li>Sigue las indicaciones sobre suplementos y alimentación.</li><li>Evita automedicarte o usar preparados herbales sin consultar.</li><li>Descansa y pide apoyo cuando lo necesites.</li><li>Comparte tus dudas con el personal de salud.</li></ul></div></section>
+
+<section id="deriv" class="page"><div><div class="heading">Atención profesional</div><div class="sub">Derivaciones y recomendaciones de la obstetra.</div></div>
+<div class="card"><div class="field"><label for="motivoD">Motivo</label><select id="motivoD"><option>Factor que requiere evaluación</option><option>Signo de alarma</option><option>Control prenatal pendiente</option><option>Consulta especializada</option></select></div>
+<div class="field"><label for="prioD">Prioridad</label><select id="prioD"><option value="0">Urgente</option><option value="1" selected>Pronta</option><option value="2">Rutina</option></select></div>
+<div class="field"><label for="notaD">Indicaciones</label><textarea id="notaD" rows="3"></textarea></div>
+<button class="btn" id="guardarD">Registrar derivación</button><div id="msgD" class="toast" aria-live="polite"></div></div>
+<div class="card"><b>Derivaciones</b><div id="listaD" style="margin-top:6px"></div></div></section>
+
+<section id="ajustes" class="page"><div><div class="heading">Ajustes</div><div class="sub">Personaliza el sonido, los colores y los datos de contacto.</div></div>
+<div class="card"><b>🔊 Sonido</b><label class="check"><input type="checkbox" id="cSnd"><span>Sonidos suaves al guardar y en las alertas</span></label><div class="field"><label for="cVol">Volumen: <span id="cVolT"></span></label><input id="cVol" type="range" min="0" max="100" step="5"></div><button class="btn soft" data-a="snd">Probar sonido</button><div id="msgCfg" class="toast" aria-live="polite"></div></div>
+<div class="card"><b>🎨 Apariencia</b><div class="field"><span class="lbl">Color</span><div class="seg" id="cPal"><button data-a="pal" data-i="durazno">🍑 Durazno</button><button data-a="pal" data-i="rosa">🌸 Rosa</button><button data-a="pal" data-i="salvia">🌿 Salvia</button><button data-a="pal" data-i="lila">💜 Lila</button></div></div>
+<div class="field"><label for="cTheme">Modo</label><select id="cTheme"><option value="auto">Automático</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></div>
+<div class="field"><label for="cSize">Tamaño del texto: <span id="cSizeT"></span></label><input id="cSize" type="range" min="90" max="130" step="5"></div>
+<label class="check"><input type="checkbox" id="cAnim"><span>Animaciones y movimiento</span></label></div>
+<div class="card"><b>📞 Datos de contacto</b><div class="field"><label for="cOb">Nombre de la obstetra</label><input id="cOb" autocomplete="off"></div><div class="field"><label for="cEst">Establecimiento de salud</label><input id="cEst" autocomplete="off"></div><div class="field"><label for="cTel">Teléfono de emergencia</label><input id="cTel" type="tel" inputmode="tel" placeholder="Número del establecimiento o de emergencias"></div><p class="muted">Estos datos aparecen en las alertas y en las indicaciones. Se guardan en este dispositivo.</p></div></section>
+<footer class="footer">NACER+ · Prototipo demostrativo. Los datos se guardan solo en este dispositivo y navegador; no se envían a ningún servidor, así que la obstetra ve únicamente lo registrado en el mismo dispositivo. No sustituye la historia clínica ni la atención profesional. Para uso real se requieren inicio de sesión, almacenamiento seguro y validación clínica.
+<div class="row" style="margin-top:10px"><button class="btn soft" data-a="tut">Ver tutorial</button><button class="btn bad" data-a="wipe" data-c="1">Borrar todos los datos</button></div></footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)],K='nacerPlusV2';
+let db={pts:[],ci:[],fe:[],al:[],de:[],sel:null,me:null,rol:'gestante',seen:0,cfg:{}},cur='inicio',editing=null,raw=null,mem=false;
+try{raw=localStorage.getItem(K)}catch(e){mem=true}
+try{if(raw)Object.assign(db,JSON.parse(raw))}catch(e){}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date()),D=s=>new Date(s+'T00:00'),days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const fd=s=>s?D(s).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'}):'—';
+const cid=()=>db.rol==='gestante'?db.me:db.sel,P=()=>db.pts.find(p=>p.id===cid())||null;
+const wk=p=>Math.max(0,p.fum?Math.floor(days(p.fum,today())/7):p.w+Math.floor(days(p.wd,today())/7));
+const fpp=p=>p.fum?addD(p.fum,280):addD(p.wd,(40-p.w)*7);
+const trim=w=>w<14?1:w<28?2:3;
+const msg=(id,t,bad)=>{const e=$(id);e.textContent=t;e.className='toast'+(bad?' bad':'');if(!bad){burst(e);tone('ok')}};
+function burst(e){if(!db.cfg.anim)return;const r=e.getBoundingClientRect(),s=['💗','🌷','✨','🌸','💞'];for(let i=0;i<6;i++){const h=document.createElement('span');h.className='heart';h.textContent=s[i%5];h.style.cssText=`left:${r.left+20+i*14}px;top:${r.top}px;--x:${(i-3)*14}px;animation-delay:${i*60}ms`;document.body.appendChild(h);setTimeout(()=>h.remove(),1500)}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){$('mem').hidden=false}};
+const mine=k=>db[k].filter(x=>x.pid===cid());
+const need=id=>P()?true:(msg(id,'Primero registra a una gestante en la sección Registro.',1),false);
+const TABS=[['inicio','🏠 Inicio','go'],['registro','📝 Registro','go'],['riesgos','🩺 Factores','o'],['alertas','⚠️ Alertas','go'],['fetal','📈 Seguimiento','o'],['citas','📅 Calendario','go'],['guia','💡 Orientación','go'],['deriv','🏥 Atención','o'],['ajustes','⚙️ Ajustes','go']];
+const RF=['Antecedentes de complicaciones obstétricas','Hipertensión arterial o presión elevada','Diabetes u otra enfermedad previa','Embarazo múltiple','Sangrado durante el embarazo','Ausencia o retraso de controles prenatales','Enfermedad renal o cardíaca','Otros antecedentes que requieren evaluación'];
+const WA=['Sangrado vaginal','Dolor abdominal intenso','Dolor de cabeza intenso o alteraciones visuales','Fiebre','Pérdida de líquido','Disminución de movimientos fetales respecto al patrón habitual','Dificultad para respirar','Hinchazón repentina de cara o manos','Contracciones regulares antes de las 37 semanas','Convulsiones o pérdida de conocimiento'];
+const GU={1:['Inicia tus controles prenatales lo antes posible.','Consulta sobre exámenes y suplementos indicados.','Recibe orientación sobre alimentación y signos de alarma.','Comparte tus antecedentes con el equipo de salud.'],2:['Continúa tus controles.','Realiza ecografías y pruebas según indicación.','Conversa sobre el crecimiento fetal y los cambios de tu cuerpo.','Consulta cualquier síntoma nuevo.'],3:['Mantén el seguimiento materno-fetal.','Prepara un plan para acudir al establecimiento de salud.','Conversa sobre el nacimiento y la lactancia.','Reconoce los signos de alarma y busca atención oportuna.']};
+const FLAGS=r=>{const f=[];if(r.fcf&&(r.fcf<110||r.fcf>160))f.push('FCF fuera de 110–160 lpm');if(r.sis>=140||r.dia>=90)f.push('Presión arterial elevada');if(r.m==='Disminuidos')f.push('Movimientos disminuidos');return f};
+const openAl=p=>db.al.filter(a=>a.pid===p.id&&!a.ok).length;
+const emp=t=>'<p class="muted">'+t+'</p>';
+const CFG0={vol:60,snd:true,theme:'auto',pal:'durazno',size:100,anim:true,tel:'',est:'',ob:''};
+const PAL={rosa:[['#a95e70','#fff','#f6e5d8','#f5dce1','#f4dce1,#f8e9df 58%,#e6eee3'],['#d78a9b','#2a1519','#43322f','#4a3036','#3b2a2f,#3a302c 58%,#2b3730']],salvia:[['#4f7a5c','#fff','#e3eedb','#d9e8d3','#d6e8d4,#eaf2dc 58%,#f6efc9'],['#8fc79f','#10200f','#34402f','#2f4a38','#26382b,#2d3a2a 58%,#3a3a22']],lila:[['#7c5c9e','#fff','#ece3f4','#e4d6f0','#e4d6f0,#f1e4ef 58%,#f8e6df'],['#c2a4e6','#1d1228','#3b3047','#46345a','#33283f,#3a2d44 58%,#3d3040']]};
+function applyCfg(){const c=db.cfg,r=document.documentElement,dk=c.theme==='dark'||(c.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+if(c.theme==='auto')r.removeAttribute('data-theme');else r.dataset.theme=c.theme;
+['--acc','--accT','--soft','--pink','--hero'].forEach(v=>r.style.removeProperty(v));
+const p=PAL[c.pal];if(p){const v=p[dk?1:0];['--acc','--accT','--soft','--pink'].forEach((k,i)=>r.style.setProperty(k,v[i]));r.style.setProperty('--hero','linear-gradient(120deg,'+v[4]+')')}
+r.classList.toggle('calm',!c.anim);document.querySelector('.wrap').style.zoom=c.size/100;
+qa('[data-a=pal]').forEach(b=>{const o=b.dataset.i===c.pal;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)})}
+function fillCfg(){const c=db.cfg;$('cSnd').checked=c.snd;$('cVol').value=c.vol;$('cVolT').textContent=c.vol+'%';$('cTheme').value=c.theme;$('cSize').value=c.size;$('cSizeT').textContent=c.size+'%';$('cAnim').checked=c.anim;$('cOb').value=c.ob;$('cEst').value=c.est;$('cTel').value=c.tel}
+let AC;function tone(k,f){const c=db.cfg;if((!c.snd&&!f)||!c.vol)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();(k==='alert'?[[523,0],[392,.22]]:[[523,0],[659,.12],[784,.24]]).forEach(([q,t])=>{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type='sine';o.frequency.value=q;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(c.vol/100*.3,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+.4);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+.45)})}catch(e){}}
+const emg=()=>{const c=db.cfg;return(c.est?'<br>🏥 '+esc(c.est):'')+(c.tel?'<br>📞 <a href="tel:'+esc(c.tel.replace(/[^\d+]/g,''))+'">'+esc(c.tel)+'</a>':'')};
+const FR=['Un pasito a la vez: lo estás haciendo bien.','Tu cuerpo y tu bebé trabajan en equipo.','Descansar también es cuidar a tu bebé.','Pedir ayuda es un acto de cuidado.','Cada control es una conversación con quien te acompaña.'];
+const rDG=p=>{const L=db.de.filter(d=>d.pid===p.id&&!d.ok).sort((a,b)=>a.pr-b.pr);return L.length?'<div class="card"><b>💌 Indicaciones de '+(db.cfg.ob?esc(db.cfg.ob):'tu obstetra')+'</b>'+L.map(d=>`<div class="item"><div><b>${esc(d.m)}</b> <span class="badge${d.pr===0?' warn':''}">${['Urgente','Pronta','Rutina'][d.pr]}</span>${d.n?'<br>'+esc(d.n):''}</div></div>`).join('')+'</div>':''};
+
+function rNav(){const g=db.rol[0];$('nav').innerHTML=TABS.filter(t=>t[2].includes(g)).map(t=>`<button data-a="go" data-i="${t[0]}" class="${t[0]===cur?'active':''}"${t[0]===cur?' aria-current="page"':''}>${t[1]}</button>`).join('');const ac=document.querySelector('.nav .active');if(ac)ac.scrollIntoView({inline:'center',block:'nearest'});
+qa('[data-a=rol]').forEach(b=>{const on=b.dataset.i===db.rol;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function go(id){if(!TABS.some(t=>t[0]===id&&t[2].includes(db.rol[0])))id='inicio';cur=id;qa('.toast').forEach(x=>x.textContent='');qa('.page').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='registro')fillForm(false);if(id==='ajustes')fillCfg();render();scrollTo(0,0)}
+function render(){rNav();const ob=db.rol==='obstetra';$('selbar').hidden=!(ob&&db.pts.length);$('selP').innerHTML=db.pts.map(p=>`<option value="${p.id}"${p.id===db.sel?' selected':''}>${esc(p.n)}</option>`).join('');$('nuevo').hidden=!ob;rInicio();rRisk();rAlert();rFet();rCitas();rGuia();rDeriv()}
+
+function rInicio(){const p=P(),ob=db.rol==='obstetra';let h;
+if(!p)h=(!ob&&db.pts.length?'<div class="card"><b>¿Tu obstetra ya te registró?</b><div class="field"><select id="meSel" aria-label="Tu nombre">'+db.pts.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('')+'</select></div><button class="btn soft" data-a="me">Soy yo</button></div>':'')+'<div class="card"><b>Hola, te damos la bienvenida 🌷</b><p class="muted">Empieza registrando a la gestante. Después podrás organizar controles, citas y signos de alarma.</p><button class="btn" data-a="go" data-i="registro">Registrar gestante</button></div>';
+else{const w=wk(p),n=openAl(p),c=mine('ci').filter(x=>!x.ok&&x.f>=today()).sort((a,b)=>(a.f+a.h).localeCompare(b.f+b.h))[0];
+const Q=ob?[['fetal','📈','Seguimiento'],['riesgos','🩺','Factores'],['citas','📅','Calendario'],['deriv','🏥','Atención']]:[['alertas','⚠️','Signos de alarma'],['citas','📅','Mis citas'],['guia','💡','Orientación'],['registro','📝','Mis datos']];
+h=`<div><div class="heading">${ob?'':'Hola, '}${esc(p.n)} 🌷</div><div class="sub">${p.a} años · ${trim(w)}.º trimestre${ob?'':' · <button class="btn soft" style="min-height:32px;padding:2px 10px;font-size:12px" data-a="unme" data-c="1">No soy yo</button>'}</div></div>`
++(n?`<div class="notice bad" role="alert"><b>⚠ Hay signos de alarma sin atender.</b> ${ob?'Revisa la sección Alertas.':'Acude ahora a un establecimiento de salud.'+emg()}</div>`:'')
++(ob?'':`<div class="notice ok">💗 ${FR[new Date().getDate()%FR.length]}</div>`)+`<div class="grid statsgrid"><div class="stats"><strong>${w}</strong><span>semanas de gestación</span></div><div class="stats"><strong>${fd(fpp(p))}</strong><span>fecha probable de parto</span></div><div class="stats"><strong>${c?fd(c.f):'—'}</strong><span>próxima cita${c?': '+esc(c.t):''}</span></div><div class="stats"><strong>${n}</strong><span>alertas sin atender</span></div></div>`
++`<div class="card"><b>¿Qué quieres hacer?</b><div class="quick">${Q.map(q=>`<button data-a="go" data-i="${q[0]}">${q[1]}<b>${q[2]}</b></button>`).join('')}</div></div>${ob?'':rDG(p)}<div class="notice ok">Cada embarazo es distinto. NACER+ ayuda a organizar información; tu equipo de salud evalúa y acompaña.</div>`}
+$('resumen').innerHTML=h;$('panel').hidden=!(ob&&db.pts.length);rLista()}
+function rLista(){const t=$('busca').value.toLowerCase().trim(),L=db.pts.filter(p=>p.n.toLowerCase().includes(t)).map(p=>({p,al:openAl(p)})).sort((a,b)=>b.al-a.al||a.p.n.localeCompare(b.p.n));
+$('lista').innerHTML=L.length?L.map(({p,al})=>`<button class="item pick${p.id===db.sel?' sel':''}" data-a="pick" data-i="${p.id}"><span><b>${esc(p.n)}</b><br><span class="muted">${wk(p)} sem · FPP ${fd(fpp(p))}</span></span><span>${al?'<span class="badge warn">⚠ Alerta</span>':''}${p.rf.length?`<span class="badge warn">${p.rf.length} factor(es)</span>`:''}${p.control==='Iniciados'?'':`<span class="badge">${p.control==='Pendientes'?'Control pendiente':'Sin controles'}</span>`}</span></button>`).join(''):emp('Sin resultados.')}
+
+function fillForm(nw){const p=nw?null:P();editing=p?p.id:null;$('nombre').value=p?p.n:'';$('edad').value=p?p.a:'';$('fum').value=p?p.fum:'';$('semanas').value=p&&!p.fum?Math.max(1,wk(p)):'';$('ante').value=p?p.ante:'';$('control').value=p?p.control:'';$('obs').value=p?p.obs:'';$('guardar').textContent=p?'Guardar cambios':'Registrar gestante';$('borrarP').hidden=!p||db.rol!=='obstetra';$('msgReg').textContent='';calc()}
+function calc(){const fum=$('fum').value,w=+$('semanas').value;let t='';$('calc').hidden=true;
+if(fum&&fum<=today()&&days(fum,today())<=300){const q={fum};t=`${wk(q)} semanas · fecha probable de parto: ${fd(fpp(q))}`}
+else if(!fum&&w>=1&&w<=42)t='Fecha probable de parto aproximada: '+fd(fpp({fum:'',w,wd:today()}));
+$('calc').textContent=t;$('calc').hidden=!t}
+$('fum').oninput=$('semanas').oninput=calc;
+$('guardar').onclick=()=>{const n=$('nombre').value.trim(),a=+$('edad').value,fum=$('fum').value,w=+$('semanas').value;let e='';
+if(!n)e='Escribe el nombre de la gestante.';else if(!(a>=10&&a<=60))e='La edad debe estar entre 10 y 60 años.';
+else if(fum&&(fum>today()||days(fum,today())>300))e='La FUM no es válida: no puede ser futura ni de hace más de 300 días.';
+else if(!fum&&!(w>=1&&w<=42))e='Ingresa la FUM o las semanas de embarazo (1 a 42).';
+else if(!$('ante').value||!$('control').value)e='Selecciona los antecedentes y el estado de los controles.';
+if(e)return msg('msgReg',e,1);
+const o={n,a,fum:fum||'',w:fum?0:w,wd:today(),ante:$('ante').value,control:$('control').value,obs:$('obs').value.trim()};
+let p=editing&&db.pts.find(x=>x.id===editing);if(p)Object.assign(p,o);else{p=Object.assign({id:uid(),rf:[]},o);db.pts.push(p)}
+if(db.rol==='gestante')db.me=p.id;if(db.rol==='obstetra'||!db.sel)db.sel=p.id;editing=p.id;save();render();$('guardar').textContent='Guardar cambios';$('borrarP').hidden=db.rol!=='obstetra';msg('msgReg','Registro guardado. 🌷')};
+
+function rRisk(){const p=P();$('riskOptions').innerHTML=p?RF.map((x,i)=>`<label class="check"><input type="checkbox" data-rf="${i}"${p.rf.includes(i)?' checked':''}><span>${x}</span></label>`).join(''):emp('Registra primero a una gestante.');rRes()}
+function rRes(){const p=P();$('riskResult').innerHTML=p&&p.rf.length?'<b>Requiere valoración profesional.</b><br>'+p.rf.map(i=>RF[i]).join('<br>'):'Sin factores marcados. Esto no descarta riesgos. La selección no es un diagnóstico ni define por sí sola el nivel de riesgo.'}
+
+function rAlert(){const p=P(),ob=db.rol==='obstetra';if(!$('warningOptions').children.length)$('warningOptions').innerHTML=WA.map((x,i)=>`<label class="check"><input type="checkbox" data-s="${i}"><span>${x}</span></label>`).join('');
+const L=p?mine('al').sort((a,b)=>b.f.localeCompare(a.f)||b.id.localeCompare(a.id)):[],o=L.some(a=>!a.ok);
+$('alBanner').hidden=!o;$('alBanner').innerHTML=o?(ob?'<b>⚠ Esta gestante tiene signos de alarma sin atender.</b>':'<b>⚠ Registraste signos de alarma.</b><br>Acude ahora a un establecimiento de salud o llama a tu número local de emergencias. No esperes a tu próxima cita.'+emg()):'';$('emgA').innerHTML=emg();
+$('alHist').innerHTML=L.length?L.slice(0,10).map(a=>`<div class="item"><div><b>${fd(a.f)}</b> ${a.ok?'<span class="badge">Atendida</span>':'<span class="badge warn">Sin atender</span>'}<br>${a.s.map(i=>WA[i]).join('<br>')}</div><div class="col">${ob?`<button class="btn soft" data-a="ok" data-t="al" data-i="${a.id}">${a.ok?'Reabrir':'Marcar atendida'}</button>`:''}${ob||!a.ok?`<button class="btn bad" data-a="del" data-t="al" data-i="${a.id}" data-c="1">Quitar</button>`:''}</div></div>`).join(''):emp('Sin registros.')}
+$('guardarA').onclick=()=>{if(!need('msgA'))return;const s=qa('[data-s]:checked').map(x=>+x.dataset.s);
+if(!s.length)return msg('msgA','Marca al menos un signo. Si no tienes ninguno, sigue con tus controles habituales.',1);
+db.al.push({id:uid(),pid:cid(),f:today(),s,ok:false});qa('[data-s]').forEach(x=>x.checked=false);save();render();msg('msgA','Registrado. Acude ahora a un establecimiento de salud.',1);tone('alert')};
+
+function rFet(){const L=db.sel?mine('fe').sort((a,b)=>b.f.localeCompare(a.f)):[];
+$('histF').innerHTML=L.length?L.map(r=>`<div class="item"><div><b>${fd(r.f)}</b> <span class="muted">${esc(r.src)}</span><br>PA: ${r.sis!==null?r.sis+'/'+r.dia+' mmHg':'—'} · FCF: ${r.fcf!==null?r.fcf+' lpm':'—'} · Peso fetal: ${r.p!==null?r.p+' g':'—'}<br>Movimientos: ${esc(r.m||'—')}${r.n?'<br>'+esc(r.n):''}${FLAGS(r).map(x=>`<br><span class="badge warn">⚠ ${x}</span>`).join('')}</div><button class="btn bad" data-a="del" data-t="fe" data-i="${r.id}" data-c="1">Quitar</button></div>`).join(''):emp('Sin registros.')}
+$('guardarF').onclick=()=>{if(!need('msgF'))return;const f=$('fechaF').value,n=id=>$(id).value===''?null:+$(id).value;
+const r={id:uid(),pid:cid(),f,fcf:n('fcf'),p:n('pesoF'),sis:n('sis'),dia:n('dia'),m:$('mov').value,src:$('fuente').value,n:$('notaF').value.trim()};let e='';
+if(!f)e='Selecciona la fecha del control.';else if(f>today())e='La fecha del control no puede ser futura.';
+else if(r.fcf!==null&&!(r.fcf>=60&&r.fcf<=220))e='Revisa la frecuencia cardíaca fetal (60 a 220 lpm).';
+else if(r.p!==null&&!(r.p>=10&&r.p<=6000))e='Revisa el peso fetal (10 a 6000 g).';
+else if((r.sis===null)!==(r.dia===null))e='Ingresa la presión sistólica y la diastólica.';
+else if(r.sis!==null&&!(r.sis>=60&&r.sis<=260&&r.dia>=30&&r.dia<=160&&r.sis>r.dia))e='Revisa los valores de presión arterial.';
+else if(r.fcf===null&&r.p===null&&r.sis===null&&!r.m&&!r.n)e='Ingresa al menos un dato del control.';
+if(e)return msg('msgF',e,1);db.fe.push(r);['fcf','pesoF','sis','dia','notaF'].forEach(i=>$(i).value='');$('mov').value='';save();render();
+const fl=FLAGS(r);msg('msgF',fl.length?'Guardado. Atención: '+fl.join('; ')+'.':'Seguimiento guardado.',!!fl.length)};
+
+function rCitas(){const t=today(),L=db.sel?mine('ci').sort((a,b)=>(a.f+a.h).localeCompare(b.f+b.h)):[];
+const row=c=>`<div class="item"><div><b>${esc(c.t)}</b> ${c.f===t&&!c.ok?'<span class="badge">Hoy</span>':''}${c.f<t&&!c.ok?'<span class="badge warn">Sin realizar</span>':''}${c.ok?'<span class="badge">Realizada</span>':''}<br>${fd(c.f)}${c.h?' · '+esc(c.h):''}${c.l?'<br>'+esc(c.l):''}</div><div class="col"><button class="btn soft" data-a="ok" data-t="ci" data-i="${c.id}">${c.ok?'Reabrir':'Realizada'}</button><button class="btn bad" data-a="del" data-t="ci" data-i="${c.id}" data-c="1">Quitar</button></div></div>`;
+const up=L.filter(c=>!c.ok&&c.f>=t),pa=L.filter(c=>c.ok||c.f<t);
+$('listaC').innerHTML=up.length?up.map(row).join(''):emp('No hay citas próximas.');$('pastC').innerHTML=pa.length?pa.reverse().map(row).join(''):emp('Aún no hay citas pasadas.')}
+$('guardarC').onclick=()=>{if(!need('msgC'))return;const f=$('fechaC').value;if(!f)return msg('msgC','Selecciona una fecha.',1);if(f<today())return msg('msgC','Esa fecha ya pasó. Elige hoy o una fecha posterior.',1);
+db.ci.push({id:uid(),pid:cid(),t:$('tipoC').value,f,h:$('horaC').value,l:$('lugarC').value.trim(),ok:false});['fechaC','horaC','lugarC'].forEach(i=>$(i).value='');save();render();msg('msgC','Cita agregada al calendario.')};
+
+function rGuia(){const p=P(),s=$('tri');if(p&&!s.dataset.u)s.value=trim(wk(p));$('textoGuia').innerHTML='<ul style="padding-left:20px">'+GU[s.value].map(x=>'<li>'+x+'</li>').join('')+'</ul>'}
+
+function rDeriv(){const L=db.sel?mine('de').sort((a,b)=>a.ok-b.ok||a.pr-b.pr||b.f.localeCompare(a.f)):[],PR=['Urgente','Pronta','Rutina'];
+$('listaD').innerHTML=L.length?L.map(d=>`<div class="item"><div><b>${esc(d.m)}</b> <span class="badge${d.pr===0&&!d.ok?' warn':''}">${PR[d.pr]}</span>${d.ok?'<span class="badge">Atendida</span>':''}<br><span class="muted">${fd(d.f)}</span>${d.n?'<br>'+esc(d.n):''}</div><div class="col"><button class="btn soft" data-a="ok" data-t="de" data-i="${d.id}">${d.ok?'Reabrir':'Atendida'}</button><button class="btn bad" data-a="del" data-t="de" data-i="${d.id}" data-c="1">Quitar</button></div></div>`).join(''):emp('Sin derivaciones.')}
+$('guardarD').onclick=()=>{if(!need('msgD'))return;db.de.push({id:uid(),pid:cid(),m:$('motivoD').value,pr:+$('prioD').value,n:$('notaD').value.trim(),f:today(),ok:false});$('notaD').value='';save();render();msg('msgD','Derivación registrada.')};
+
+const TS=[['🌷','¡Hola! Te damos la bienvenida','NACER+ ayuda a organizar controles y acompañar el embarazo con información sencilla. Iremos paso a paso.'],['📝','Primero: el registro','En “Registro” anota nombre, edad y la fecha de última regla o las semanas de embarazo. Si solo exploras, usa datos ficticios.'],['⚠️','Signos de alarma','En “Alertas” marca lo que sientas. Ante cualquiera de esos signos, acude a un establecimiento de salud sin esperar.'],['📅','Citas y orientación','Organiza tus controles en “Calendario” y lee consejos de tu trimestre en “Orientación”. La obstetra tiene su panel en “Soy obstetra”.']];let ti=0;
+function tShow(){const s=TS[ti];$('tE').textContent=s[0];$('tT').textContent=s[1];$('tX').textContent=s[2];[...$('tDots').children].forEach((d,i)=>d.classList.toggle('on',i===ti));$('tNext').textContent=ti===TS.length-1?'Empezar':'Siguiente'}
+function tOpen(){ti=0;tShow();$('tutorial').hidden=false;$('tNext').focus()}
+function tClose(){$('tutorial').hidden=true;db.seen=1;save()}
+$('tNext').onclick=()=>ti<TS.length-1?(ti++,tShow()):tClose();$('tSkip').onclick=tClose;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tutorial').hidden)tClose()});
+$('busca').oninput=rLista;
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,t,i}=b.dataset;
+if(b.dataset.c&&b.dataset.armed!=='1'){b.dataset.armed='1';const o=b.textContent;b.textContent='Toca de nuevo para confirmar';setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent=o}},3500);return}
+if(a==='go')return go(i);if(a==='rol'){db.rol=i;$('tri').dataset.u='';editing=null;save();return go('inicio')}
+if(a==='pick'){db.sel=i;$('tri').dataset.u='';save();render();scrollTo(0,0);return}
+if(a==='tut')return tOpen();if(a==='new')return fillForm(true);
+if(a==='pal'){db.cfg.pal=i;save();return applyCfg()}if(a==='snd'){if(!db.cfg.vol)msg('msgCfg','El volumen está en 0 %.',1);else tone('ok',1);return}
+if(a==='me'){db.me=$('meSel').value;save();return go('inicio')}if(a==='unme'){db.me=null;$('tri').dataset.u='';save();return go('inicio')}
+if(a==='ok'){const x=db[t].find(x=>x.id===i);if(x)x.ok=!x.ok}
+else if(a==='del'){if(t==='pt'){const d=cid();db.pts=db.pts.filter(x=>x.id!==d);['ci','fe','al','de'].forEach(k=>db[k]=db[k].filter(x=>x.pid!==d));if(db.sel===d)db.sel=db.pts[0]?db.pts[0].id:null;if(db.me===d)db.me=null}else db[t]=db[t].filter(x=>x.id!==i)}
+else if(a==='wipe'){db={pts:[],ci:[],fe:[],al:[],de:[],sel:null,me:null,rol:db.rol,seen:db.seen,cfg:db.cfg}}
+save();render();if(cur==='registro')fillForm(false);if(a==='wipe')go('inicio')});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.dataset.rf!==undefined){const p=P();if(!p)return;p.rf=qa('[data-rf]:checked').map(x=>+x.dataset.rf);save();rRes();rInicio()}
+else if(t.id==='selP'){db.sel=t.value;$('tri').dataset.u='';save();render();if(cur==='registro')fillForm(false)}
+else if(t.id==='tri'){t.dataset.u='1';rGuia()}
+else if(t.id==='cSnd'){db.cfg.snd=t.checked;save();tone('ok')}else if(t.id==='cAnim'){db.cfg.anim=t.checked;save();applyCfg()}else if(t.id==='cTheme'){db.cfg.theme=t.value;save();applyCfg()}else if(t.id==='cVol')tone('ok')});
+document.addEventListener('input',e=>{const t=e.target,c=db.cfg,k={cVol:'vol',cSize:'size',cOb:'ob',cEst:'est',cTel:'tel'}[t.id];if(!k)return;c[k]=t.type==='range'?+t.value:t.value.trim();$('cVolT').textContent=c.vol+'%';$('cSizeT').textContent=c.size+'%';save();if(k==='size')applyCfg();else if(k!=='vol')render()});
+
+db.cfg=Object.assign({},CFG0,db.cfg);applyCfg();try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyCfg)}catch(e){}
+$('fechaC').min=today();$('fechaF').max=today();$('fum').max=today();if(!db.pts.some(x=>x.id===db.sel)&&db.pts[0])db.sel=db.pts[0].id;if(!db.pts.some(x=>x.id===db.me))db.me=null;if(mem)$('mem').hidden=false;
+go('inicio');if(!db.seen)tOpen();
+})();
+</script></body></html>
